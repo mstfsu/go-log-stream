@@ -1,0 +1,110 @@
+2025-12-18 10:23:45 INFO Application starting...
+2025-12-18 10:23:46 INFO Database connection established
+2025-12-18 10:23:47 INFO Loading configuration from config.yaml
+2025-12-18 10:23:48 INFO Server listening on port 8080
+2025-12-18 10:24:12 INFO New user registration: user_12345
+2025-12-18 10:24:15 WARN Database connection pool at 80% capacity
+2025-12-18 10:24:23 INFO Processing payment transaction: TRX-98765
+2025-12-18 10:24:24 ERROR Payment gateway timeout: connection refused
+2025-12-18 10:24:25 WARN Retrying payment transaction (attempt 1/3)
+2025-12-18 10:24:28 INFO Payment transaction completed successfully
+2025-12-18 10:25:01 INFO User login: user_54321
+2025-12-18 10:25:15 ERROR Failed to load user profile: database query timeout
+2025-12-18 10:25:16 INFO Cache hit for user_54321 profile data
+2025-12-18 10:25:45 WARN High memory usage detected: 85%
+2025-12-18 10:26:02 INFO Starting scheduled backup process
+2025-12-18 10:26:15 INFO Backup completed: 2.3GB transferred
+2025-12-18 10:26:30 ERROR Webhook delivery failed: endpoint unreachable
+2025-12-18 10:26:31 WARN Adding webhook to retry queue
+2025-12-18 10:27:10 INFO API request: GET /api/v1/users - 200 OK - 45ms
+2025-12-18 10:27:22 INFO API request: POST /api/v1/orders - 201 Created - 123ms
+2025-12-18 10:27:45 ERROR Invalid authentication token received
+2025-12-18 10:27:46 WARN Possible brute force attempt from IP: 192.168.1.100
+2025-12-18 10:28:00 INFO Rate limiter activated for IP: 192.168.1.100
+2025-12-18 10:28:30 INFO Cleaning up expired sessions
+2025-12-18 10:28:35 INFO Removed 127 expired sessions
+2025-12-18 10:29:00 WARN Disk space running low: 15% remaining
+2025-12-18 10:29:15 ERROR Failed to write to log file: disk full
+2025-12-18 10:29:20 INFO Emergency cleanup initiated
+2025-12-18 10:29:25 INFO Freed 5GB of disk space
+2025-12-18 10:30:00 INFO Health check passed
+2025-12-18 10:30:30 INFO Metrics exported to monitoring service
+2025-12-18 23:05:00 ERROR Database connection failed
+2025-12-18 23:05:01 WARN Retrying connection...
+2025-12-18 23:05:02 INFO Connection restored
+2025-12-18 23:07:49 INFO Database query executed successfully
+2025-12-18 23:07:49 INFO Configuration reloaded
+2025-12-18 23:07:50 WARN Cache miss for frequently accessed key
+2025-12-18 23:07:51 INFO Processing user request
+2025-12-18 23:07:53 INFO Background job started
+2025-12-18 23:07:54 INFO Metrics collected
+2025-12-18 23:07:56 INFO Configuration reloaded
+2025-12-18 23:07:56 WARN Slow query detected
+2025-12-18 23:07:57 ERROR Database connection failed
+2025-12-18 23:07:59 WARN Cache miss for frequently accessed key
+2025-12-18 23:08:00 INFO API request completed
+2025-12-18 23:08:01 INFO Session created
+2025-12-18 23:08:02 ERROR Payment processing error
+2025-12-18 23:08:03 ERROR Authentication failed
+2025-12-18 23:10:01 ERROR Test error message 1
+2025-12-18 23:10:02 ERROR Test error message 2
+2025-12-18 23:10:03 ERROR Test error message 3
+2025-12-18 23:10:04 ERROR Test error message 4
+2025-12-18 23:10:05 ERROR Test error message 5
+2025-12-18 23:10:00 ERROR Invalid request format
+2025-12-18 23:10:02 INFO Processing user request
+2025-12-18 23:10:03 INFO Cache hit for key
+2025-12-18 23:10:04 INFO Session created
+2025-12-18 23:10:57 ERROR Authentication failed
+2025-12-18 23:10:59 INFO Background job started
+2025-12-18 23:11:00 ERROR Database connection failed
+2025-12-18 23:11:01 INFO Background job started
+2025-12-18 23:11:02 INFO Metrics collected
+2025-12-18 23:11:04 ERROR Invalid request format
+2025-12-18 23:11:05 INFO Database query executed successfully
+2025-12-18 23:11:07 INFO Metrics collected
+2025-12-18 23:11:07 INFO Data synchronized
+2025-12-18 23:11:08 INFO Cache hit for key
+2025-12-18 23:11:10 INFO Database query executed successfully
+2025-12-18 23:11:11 INFO Data synchronized
+2025-12-18 23:11:13 WARN Retry attempt
+2025-12-18 23:11:13 INFO Health check passed
+2025-12-18 23:11:14 ERROR Database connection failed
+2025-12-18 23:11:15 ERROR Service unavailable
+2025-12-18 23:11:16 INFO Processing user request
+2025-12-18 23:11:18 INFO Metrics collected
+2025-12-18 23:11:20 ERROR Service unavailable
+2025-12-18 23:11:21 INFO Processing user request
+2025-12-18 23:11:22 INFO Cache hit for key
+2025-12-18 23:11:24 INFO Cache hit for key
+2025-12-18 23:11:25 INFO Cache hit for key
+2025-12-18 23:11:26 INFO Data synchronized
+2025-12-18 23:13:01 ERROR Real-time test error #1
+2025-12-18 23:13:02 ERROR Real-time test error #2
+2025-12-18 23:13:03 ERROR Real-time test error #3
+2025-12-18 23:13:04 ERROR Real-time test error #4
+2025-12-18 23:13:05 ERROR Real-time test error #5
+2025-12-18 23:13:06 ERROR Real-time test error #6
+2025-12-18 23:13:07 ERROR Real-time test error #7
+2025-12-18 23:13:08 ERROR Real-time test error #8
+2025-12-18 23:13:09 ERROR Real-time test error #9
+2025-12-18 23:13:010 ERROR Real-time test error #10
+2025-12-18 23:16:01 ERROR HTML ayrı dosyada test #1
+2025-12-18 23:16:02 ERROR HTML ayrı dosyada test #2
+2025-12-18 23:16:03 ERROR HTML ayrı dosyada test #3
+2025-12-18 23:16:04 ERROR HTML ayrı dosyada test #4
+2025-12-18 23:16:05 ERROR HTML ayrı dosyada test #5
+2025-12-18 23:13:01 ERROR Real-time test error #1
+2025-12-18 23:13:02 ERROR Real-time test error #2
+2025-12-18 23:13:03 ERROR Real-time test error #3
+2025-12-18 23:13:04 ERROR Real-time test error #4
+2025-12-18 23:13:05 ERROR Real-time test error #5
+2025-12-18 23:13:06 ERROR Real-time test error #6
+2025-12-18 23:13:07 ERROR Real-time test error #7
+2025-12-18 23:13:08 ERROR Real-time test error #8
+2025-12-18 23:13:09 ERROR Real-time test error #9
+2025-12-18 23:07:56 WARN Slow query detected
+2025-12-18 23:07:57 ERROR Database connection failed
+2025-12-18 23:07:59 WARN Cache miss for frequently accessed key
+2025-12-18 23:08:00 INFO API request completed
+2025-12-18 23:08:01 INFO Session created

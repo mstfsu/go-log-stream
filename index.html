@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Go Log Stream</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        .header {
+            background: #2d3748;
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        .header p {
+            opacity: 0.8;
+            font-size: 1.1em;
+        }
+        .controls {
+            padding: 20px 30px;
+            background: #f7fafc;
+            border-bottom: 2px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .status {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .status-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #48bb78;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        .button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        .button-primary {
+            background: #667eea;
+            color: white;
+        }
+        .button-primary:hover {
+            background: #5568d3;
+        }
+        .button-secondary {
+            background: #e2e8f0;
+            color: #2d3748;
+        }
+        .button-secondary:hover {
+            background: #cbd5e0;
+        }
+        .log-container {
+            padding: 20px;
+            height: 600px;
+            overflow-y: auto;
+            background: #1a202c;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        .log-line {
+            padding: 8px 12px;
+            margin: 4px 0;
+            border-radius: 4px;
+            border-left: 3px solid transparent;
+            animation: slideIn 0.3s ease-out;
+        }
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        .log-error {
+            background: rgba(245, 101, 101, 0.1);
+            border-left-color: #f56565;
+            color: #fc8181;
+        }
+        .log-warn {
+            background: rgba(237, 137, 54, 0.1);
+            border-left-color: #ed8936;
+            color: #f6ad55;
+        }
+        .log-info {
+            background: rgba(66, 153, 225, 0.1);
+            border-left-color: #4299e1;
+            color: #63b3ed;
+        }
+        .log-default {
+            color: #a0aec0;
+        }
+        .stats {
+            padding: 15px 30px;
+            background: #edf2f7;
+            display: flex;
+            justify-content: space-around;
+            text-align: center;
+        }
+        .stat-item {
+            flex: 1;
+        }
+        .stat-value {
+            font-size: 2em;
+            font-weight: bold;
+            color: #667eea;
+        }
+        .stat-label {
+            color: #718096;
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚀 Go Log Stream</h1>
+            <p>Real-time log monitoring with Server-Sent Events</p>
+        </div>
+
+        <div class="controls">
+            <div class="status">
+                <div class="status-indicator"></div>
+                <span id="status-text">Connected</span>
+            </div>
+            <div>
+                <button class="button button-secondary" onclick="clearLogs()">Clear Logs</button>
+                <button class="button button-primary" onclick="toggleStream()">Disconnect</button>
+            </div>
+        </div>
+
+        <div id="logs" class="log-container"></div>
+
+        <div class="stats">
+            <div class="stat-item">
+                <div class="stat-value" id="log-count">0</div>
+                <div class="stat-label">Total Logs</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="error-count">0</div>
+                <div class="stat-label">Errors</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="warn-count">0</div>
+                <div class="stat-label">Warnings</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let eventSource = null;
+        let logCount = 0;
+        let errorCount = 0;
+        let warnCount = 0;
+
+        function connectStream() {
+            eventSource = new EventSource('/stream');
+
+            eventSource.onopen = () => {
+                updateStatus('Connected', true);
+            };
+
+            eventSource.onmessage = (event) => {
+                addLogLine(event.data);
+            };
+
+            eventSource.onerror = () => {
+                updateStatus('Disconnected', false);
+                eventSource.close();
+            };
+        }
+
+        function toggleStream() {
+            const button = event.target;
+            if (eventSource) {
+                eventSource.close();
+                eventSource = null;
+                updateStatus('Disconnected', false);
+                button.textContent = 'Connect';
+                button.classList.remove('button-primary');
+                button.classList.add('button-secondary');
+            } else {
+                connectStream();
+                button.textContent = 'Disconnect';
+                button.classList.remove('button-secondary');
+                button.classList.add('button-primary');
+            }
+        }
+
+        function updateStatus(text, connected) {
+            document.getElementById('status-text').textContent = text;
+            const indicator = document.querySelector('.status-indicator');
+            indicator.style.background = connected ? '#48bb78' : '#f56565';
+        }
+
+        function addLogLine(line) {
+            const logsDiv = document.getElementById('logs');
+            const logLine = document.createElement('div');
+            logLine.className = 'log-line';
+
+            if (line.includes('ERROR')) {
+                logLine.classList.add('log-error');
+                errorCount++;
+                document.getElementById('error-count').textContent = errorCount;
+            } else if (line.includes('WARN')) {
+                logLine.classList.add('log-warn');
+                warnCount++;
+                document.getElementById('warn-count').textContent = warnCount;
+            } else if (line.includes('INFO')) {
+                logLine.classList.add('log-info');
+            } else {
+                logLine.classList.add('log-default');
+            }
+
+            logLine.textContent = line;
+            logsDiv.appendChild(logLine);
+            logsDiv.scrollTop = logsDiv.scrollHeight;
+
+            logCount++;
+            document.getElementById('log-count').textContent = logCount;
+
+            if (logsDiv.children.length > 500) {
+                logsDiv.removeChild(logsDiv.firstChild);
+            }
+        }
+
+        function clearLogs() {
+            document.getElementById('logs').innerHTML = '';
+            logCount = 0;
+            errorCount = 0;
+            warnCount = 0;
+            document.getElementById('log-count').textContent = '0';
+            document.getElementById('error-count').textContent = '0';
+            document.getElementById('warn-count').textContent = '0';
+        }
+
+        connectStream();
+    </script>
+</body>
+</html>
